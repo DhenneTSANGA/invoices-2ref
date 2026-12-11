@@ -194,7 +194,7 @@ function buildCommercialEmailHtml(params: {
   cabinet?: "conseil" | "expertise_fiscale";
   /** Image de la facture intégrée au corps (cid). */
   hasPreviewImage: boolean;
-  /** Lien public du PDF (téléchargement ultérieur). */
+  /** Lien de l’archive du PDF (non affiché : le PDF est joint au mail). */
   pdfUrl?: string | null;
 }): string {
   const isConseil = params.cabinet === "conseil";
@@ -219,12 +219,6 @@ function buildCommercialEmailHtml(params: {
         ${summaryRow("Montant TTC", `${money(params.total)} ${params.currency}`, deposit <= 0)}
         ${deposit > 0 ? summaryRow("Reste à payer", `${money(due)} ${params.currency}`, true) : ""}
       </table>`;
-
-  const pdfLinkHtml = params.pdfUrl
-    ? `<p style="margin:20px 0 0;">
-        <a href="${escapeHtml(params.pdfUrl)}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:${accent};color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;">Télécharger le PDF</a>
-      </p>`
-    : "";
 
   const legal = isConseil
     ? CONSEIL_LEGAL_FOOTER
@@ -259,7 +253,6 @@ function buildCommercialEmailHtml(params: {
               </p>
 
               ${previewHtml}
-              ${pdfLinkHtml}
 
               <p style="margin:24px 0 0;">
                 Pour toute question, il vous suffit de répondre directement à cet e-mail.
