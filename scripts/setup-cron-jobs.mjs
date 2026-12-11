@@ -3,6 +3,9 @@
  * soit l’hébergeur de l’application :
  *   - chaque jour à 07:00 (Libreville) : /api/cron/prospection
  *     → rappels CRM aux managers + rapport du lundi à la direction.
+ *   - le vendredi à 16:00 (Libreville) : /api/cron/backup-reminder
+ *     → rappel de sauvegarde aux super admins (relancé à 17 h et 18 h si
+ *       l'appel a échoué ; l'application n'envoie qu'un rappel par semaine).
  *   Les tâches Facturation (/api/cron/billing : factures d’abonnement et
  *   relances de paiement aux clients) ne sont PAS planifiées ici.
  *
@@ -21,11 +24,16 @@ const flag = (name) => {
   return i === -1 ? null : (args[i + 1] ?? null);
 };
 
-const JOB = "2rhub-cron-prospection-daily";
+/** Tâches planifiées : nom, horaire (UTC), route appelée. */
+const JOBS = [
+  // 06:00 UTC = 07:00 à Libreville (UTC+1).
+  { name: "2rhub-cron-prospection-daily", schedule: "0 6 * * *", path: "/api/cron/prospection" },
+  // Vendredi 15:00 UTC = 16:00 à Libreville (puis 17 h et 18 h en secours).
+  { name: "2rhub-cron-backup-reminder", schedule: "0 15,16,17 * * 5", path: "/api/cron/backup-reminder" },
+];
+const JOB_NAMES = JOBS.map((j) => j.name);
 /** Ancienne tâche (Facturation incluse) — retirée si elle existe encore. */
 const LEGACY_JOBS = ["2rhub-cron-billing-daily"];
-// 06:00 UTC = 07:00 à Libreville (UTC+1).
-const SCHEDULE = "0 6 * * *";
 
 const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL;
 if (!connectionString) {
@@ -54,7 +62,7 @@ try {
   } else if (args.includes("--remove")) {
     await client.query(
       `SELECT cron.unschedule(jobname) FROM cron.job WHERE jobname = ANY($1)`,
-      [[JOB, ...LEGACY_JOBS]],
+      [[...JOB_NAMES, ...LEGACY_JOBS]],
     );
     console.log("Tâches planifiées 2R Hub supprimées.");
   } else {
@@ -73,16 +81,18 @@ try {
     await client.query(`CREATE EXTENSION IF NOT EXISTS pg_net`);
     await client.query(
       `SELECT cron.unschedule(jobname) FROM cron.job WHERE jobname = ANY($1)`,
-      [[JOB, ...LEGACY_JOBS]],
+      [[...JOB_NAMES, ...LEGACY_JOBS]],
     );
-    const command = `SELECT net.http_post(
-      url := ${pg.escapeLiteral(`${url}/api/cron/prospection`)},
+    for (const job of JOBS) {
+      const command = `SELECT net.http_post(
+      url := ${pg.escapeLiteral(`${url}${job.path}`)},
       headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', ${pg.escapeLiteral(secret)}),
       body := '{}'::jsonb,
       timeout_milliseconds := 60000
     )`;
-    await client.query(`SELECT cron.schedule($1, $2, $3)`, [JOB, SCHEDULE, command]);
-    console.log(`OK : « ${JOB} » planifiée (${SCHEDULE} UTC) → ${url}/api/cron/prospection`);
+      await client.query(`SELECT cron.schedule($1, $2, $3)`, [job.name, job.schedule, command]);
+      console.log(`OK : « ${job.name} » planifiée (${job.schedule} UTC) → ${url}${job.path}`);
+    }
   }
 } catch (e) {
   console.error("FAILED:", e.message);

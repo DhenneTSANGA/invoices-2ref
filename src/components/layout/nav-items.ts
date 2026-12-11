@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Users, FileText, ReceiptText,
-  Files, Archive, Settings, Bell, Search, UserCircle2, FolderOpen, Mail, Shield, Globe, Inbox, BarChart3, Layers,
+  Files, Archive, Settings, Bell, Search, UserCircle2, FolderOpen, Mail, Shield, Globe, Inbox, BarChart3, Layers, DatabaseBackup,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { AppRole } from "@/lib/roles";
@@ -38,6 +38,7 @@ export const secondaryNav: NavDef[] = [
   { to: "/notifications", label: "Notifications", icon: Bell, iconMotion: "ring" },
   { to: "/profile", label: "Profil", icon: UserCircle2, iconMotion: "pulse" },
   { to: "/settings", label: "Paramètres", icon: Settings, iconMotion: "spin", roles: ["admin", "super_admin"] },
+  { to: "/sauvegardes", label: "Sauvegardes", icon: DatabaseBackup, iconMotion: "bounce", roles: ["super_admin"] },
 ];
 
 export type NavItem = NavDef;

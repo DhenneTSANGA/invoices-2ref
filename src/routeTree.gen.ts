@@ -33,6 +33,7 @@ import { Route as AppNotificationsRouteImport } from './routes/_app.notification
 import { Route as AppPolesRouteImport } from './routes/_app.poles'
 import { Route as AppProfileRouteImport } from './routes/_app.profile'
 import { Route as AppQuotationsRouteImport } from './routes/_app.quotations'
+import { Route as AppSauvegardesRouteImport } from './routes/_app.sauvegardes'
 import { Route as AppSearchRouteImport } from './routes/_app.search'
 import { Route as AppServicesRouteImport } from './routes/_app.services'
 import { Route as AppSettingsRouteImport } from './routes/_app.settings'
@@ -79,6 +80,11 @@ import { Route as AppLettrePublipostageRouteImport } from './routes/_app.lettre.
 import { Route as AppQuotationsIndexRouteImport } from './routes/_app.quotations.index'
 import { Route as AppQuotationsIdRouteImport } from './routes/_app.quotations.$id'
 import { Route as AppQuotationsNewRouteImport } from './routes/_app.quotations.new'
+import { Route as ApiBackupsFileRouteImport } from './routes/api/backups.file'
+import { Route as ApiBackupsProgressRouteImport } from './routes/api/backups.progress'
+import { Route as ApiBackupsStartRouteImport } from './routes/api/backups.start'
+import { Route as ApiBackupsStatusRouteImport } from './routes/api/backups.status'
+import { Route as ApiCronBackupReminderRouteImport } from './routes/api/cron.backup-reminder'
 import { Route as ApiCronBillingRouteImport } from './routes/api/cron.billing'
 import { Route as ApiCronProspectionRouteImport } from './routes/api/cron.prospection'
 import { Route as ApiCronSubscriptionPdfBackfillRouteImport } from './routes/api/cron.subscription-pdf-backfill'
@@ -210,6 +216,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
 const AppQuotationsRoute = AppQuotationsRouteImport.update({
   id: '/quotations',
   path: '/quotations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSauvegardesRoute = AppSauvegardesRouteImport.update({
+  id: '/sauvegardes',
+  path: '/sauvegardes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSearchRoute = AppSearchRouteImport.update({
@@ -444,6 +455,31 @@ const AppQuotationsNewRoute = AppQuotationsNewRouteImport.update({
   path: '/new',
   getParentRoute: () => AppQuotationsRoute,
 } as any)
+const ApiBackupsFileRoute = ApiBackupsFileRouteImport.update({
+  id: '/api/backups/file',
+  path: '/api/backups/file',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupsProgressRoute = ApiBackupsProgressRouteImport.update({
+  id: '/api/backups/progress',
+  path: '/api/backups/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupsStartRoute = ApiBackupsStartRouteImport.update({
+  id: '/api/backups/start',
+  path: '/api/backups/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupsStatusRoute = ApiBackupsStatusRouteImport.update({
+  id: '/api/backups/status',
+  path: '/api/backups/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronBackupReminderRoute = ApiCronBackupReminderRouteImport.update({
+  id: '/api/cron/backup-reminder',
+  path: '/api/cron/backup-reminder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronBillingRoute = ApiCronBillingRouteImport.update({
   id: '/api/cron/billing',
   path: '/api/cron/billing',
@@ -536,6 +572,7 @@ export interface FileRoutesByFullPath {
   '/poles': typeof AppPolesRoute
   '/profile': typeof AppProfileRoute
   '/quotations': typeof AppQuotationsRouteWithChildren
+  '/sauvegardes': typeof AppSauvegardesRoute
   '/search': typeof AppSearchRoute
   '/services': typeof AppServicesRoute
   '/settings': typeof AppSettingsRoute
@@ -577,6 +614,11 @@ export interface FileRoutesByFullPath {
   '/lettre/publipostage': typeof AppLettrePublipostageRoute
   '/quotations/$id': typeof AppQuotationsIdRouteWithChildren
   '/quotations/new': typeof AppQuotationsNewRoute
+  '/api/backups/file': typeof ApiBackupsFileRoute
+  '/api/backups/progress': typeof ApiBackupsProgressRoute
+  '/api/backups/start': typeof ApiBackupsStartRoute
+  '/api/backups/status': typeof ApiBackupsStatusRoute
+  '/api/cron/backup-reminder': typeof ApiCronBackupReminderRoute
   '/api/cron/billing': typeof ApiCronBillingRoute
   '/api/cron/prospection': typeof ApiCronProspectionRoute
   '/api/cron/subscription-pdf-backfill': typeof ApiCronSubscriptionPdfBackfillRoute
@@ -616,6 +658,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof AppNotificationsRoute
   '/poles': typeof AppPolesRoute
   '/profile': typeof AppProfileRoute
+  '/sauvegardes': typeof AppSauvegardesRoute
   '/search': typeof AppSearchRoute
   '/services': typeof AppServicesRoute
   '/settings': typeof AppSettingsRoute
@@ -655,6 +698,11 @@ export interface FileRoutesByTo {
   '/lettre/publipostage': typeof AppLettrePublipostageRoute
   '/quotations/$id': typeof AppQuotationsIdRouteWithChildren
   '/quotations/new': typeof AppQuotationsNewRoute
+  '/api/backups/file': typeof ApiBackupsFileRoute
+  '/api/backups/progress': typeof ApiBackupsProgressRoute
+  '/api/backups/start': typeof ApiBackupsStartRoute
+  '/api/backups/status': typeof ApiBackupsStatusRoute
+  '/api/cron/backup-reminder': typeof ApiCronBackupReminderRoute
   '/api/cron/billing': typeof ApiCronBillingRoute
   '/api/cron/prospection': typeof ApiCronProspectionRoute
   '/api/cron/subscription-pdf-backfill': typeof ApiCronSubscriptionPdfBackfillRoute
@@ -700,6 +748,7 @@ export interface FileRoutesById {
   '/_app/poles': typeof AppPolesRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/quotations': typeof AppQuotationsRouteWithChildren
+  '/_app/sauvegardes': typeof AppSauvegardesRoute
   '/_app/search': typeof AppSearchRoute
   '/_app/services': typeof AppServicesRoute
   '/_app/settings': typeof AppSettingsRoute
@@ -741,6 +790,11 @@ export interface FileRoutesById {
   '/_app/lettre/publipostage': typeof AppLettrePublipostageRoute
   '/_app/quotations/$id': typeof AppQuotationsIdRouteWithChildren
   '/_app/quotations/new': typeof AppQuotationsNewRoute
+  '/api/backups/file': typeof ApiBackupsFileRoute
+  '/api/backups/progress': typeof ApiBackupsProgressRoute
+  '/api/backups/start': typeof ApiBackupsStartRoute
+  '/api/backups/status': typeof ApiBackupsStatusRoute
+  '/api/cron/backup-reminder': typeof ApiCronBackupReminderRoute
   '/api/cron/billing': typeof ApiCronBillingRoute
   '/api/cron/prospection': typeof ApiCronProspectionRoute
   '/api/cron/subscription-pdf-backfill': typeof ApiCronSubscriptionPdfBackfillRoute
@@ -786,6 +840,7 @@ export interface FileRouteTypes {
     | '/poles'
     | '/profile'
     | '/quotations'
+    | '/sauvegardes'
     | '/search'
     | '/services'
     | '/settings'
@@ -827,6 +882,11 @@ export interface FileRouteTypes {
     | '/lettre/publipostage'
     | '/quotations/$id'
     | '/quotations/new'
+    | '/api/backups/file'
+    | '/api/backups/progress'
+    | '/api/backups/start'
+    | '/api/backups/status'
+    | '/api/cron/backup-reminder'
     | '/api/cron/billing'
     | '/api/cron/prospection'
     | '/api/cron/subscription-pdf-backfill'
@@ -866,6 +926,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/poles'
     | '/profile'
+    | '/sauvegardes'
     | '/search'
     | '/services'
     | '/settings'
@@ -905,6 +966,11 @@ export interface FileRouteTypes {
     | '/lettre/publipostage'
     | '/quotations/$id'
     | '/quotations/new'
+    | '/api/backups/file'
+    | '/api/backups/progress'
+    | '/api/backups/start'
+    | '/api/backups/status'
+    | '/api/cron/backup-reminder'
     | '/api/cron/billing'
     | '/api/cron/prospection'
     | '/api/cron/subscription-pdf-backfill'
@@ -949,6 +1015,7 @@ export interface FileRouteTypes {
     | '/_app/poles'
     | '/_app/profile'
     | '/_app/quotations'
+    | '/_app/sauvegardes'
     | '/_app/search'
     | '/_app/services'
     | '/_app/settings'
@@ -990,6 +1057,11 @@ export interface FileRouteTypes {
     | '/_app/lettre/publipostage'
     | '/_app/quotations/$id'
     | '/_app/quotations/new'
+    | '/api/backups/file'
+    | '/api/backups/progress'
+    | '/api/backups/start'
+    | '/api/backups/status'
+    | '/api/cron/backup-reminder'
     | '/api/cron/billing'
     | '/api/cron/prospection'
     | '/api/cron/subscription-pdf-backfill'
@@ -1025,6 +1097,11 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
   AuthSetPasswordRoute: typeof AuthSetPasswordRoute
+  ApiBackupsFileRoute: typeof ApiBackupsFileRoute
+  ApiBackupsProgressRoute: typeof ApiBackupsProgressRoute
+  ApiBackupsStartRoute: typeof ApiBackupsStartRoute
+  ApiBackupsStatusRoute: typeof ApiBackupsStatusRoute
+  ApiCronBackupReminderRoute: typeof ApiCronBackupReminderRoute
   ApiCronBillingRoute: typeof ApiCronBillingRoute
   ApiCronProspectionRoute: typeof ApiCronProspectionRoute
   ApiCronSubscriptionPdfBackfillRoute: typeof ApiCronSubscriptionPdfBackfillRoute
@@ -1202,6 +1279,13 @@ declare module '@tanstack/react-router' {
       path: '/quotations'
       fullPath: '/quotations'
       preLoaderRoute: typeof AppQuotationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/sauvegardes': {
+      id: '/_app/sauvegardes'
+      path: '/sauvegardes'
+      fullPath: '/sauvegardes'
+      preLoaderRoute: typeof AppSauvegardesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/search': {
@@ -1526,6 +1610,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppQuotationsNewRouteImport
       parentRoute: typeof AppQuotationsRoute
     }
+    '/api/backups/file': {
+      id: '/api/backups/file'
+      path: '/api/backups/file'
+      fullPath: '/api/backups/file'
+      preLoaderRoute: typeof ApiBackupsFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backups/progress': {
+      id: '/api/backups/progress'
+      path: '/api/backups/progress'
+      fullPath: '/api/backups/progress'
+      preLoaderRoute: typeof ApiBackupsProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backups/start': {
+      id: '/api/backups/start'
+      path: '/api/backups/start'
+      fullPath: '/api/backups/start'
+      preLoaderRoute: typeof ApiBackupsStartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backups/status': {
+      id: '/api/backups/status'
+      path: '/api/backups/status'
+      fullPath: '/api/backups/status'
+      preLoaderRoute: typeof ApiBackupsStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/backup-reminder': {
+      id: '/api/cron/backup-reminder'
+      path: '/api/cron/backup-reminder'
+      fullPath: '/api/cron/backup-reminder'
+      preLoaderRoute: typeof ApiCronBackupReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/billing': {
       id: '/api/cron/billing'
       path: '/api/cron/billing'
@@ -1708,6 +1827,7 @@ interface AppRouteChildren {
   AppPolesRoute: typeof AppPolesRoute
   AppProfileRoute: typeof AppProfileRoute
   AppQuotationsRoute: typeof AppQuotationsRouteWithChildren
+  AppSauvegardesRoute: typeof AppSauvegardesRoute
   AppSearchRoute: typeof AppSearchRoute
   AppServicesRoute: typeof AppServicesRoute
   AppSettingsRoute: typeof AppSettingsRoute
@@ -1735,6 +1855,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPolesRoute: AppPolesRoute,
   AppProfileRoute: AppProfileRoute,
   AppQuotationsRoute: AppQuotationsRouteWithChildren,
+  AppSauvegardesRoute: AppSauvegardesRoute,
   AppSearchRoute: AppSearchRoute,
   AppServicesRoute: AppServicesRoute,
   AppSettingsRoute: AppSettingsRoute,
@@ -1845,6 +1966,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
   AuthSetPasswordRoute: AuthSetPasswordRoute,
+  ApiBackupsFileRoute: ApiBackupsFileRoute,
+  ApiBackupsProgressRoute: ApiBackupsProgressRoute,
+  ApiBackupsStartRoute: ApiBackupsStartRoute,
+  ApiBackupsStatusRoute: ApiBackupsStatusRoute,
+  ApiCronBackupReminderRoute: ApiCronBackupReminderRoute,
   ApiCronBillingRoute: ApiCronBillingRoute,
   ApiCronProspectionRoute: ApiCronProspectionRoute,
   ApiCronSubscriptionPdfBackfillRoute: ApiCronSubscriptionPdfBackfillRoute,

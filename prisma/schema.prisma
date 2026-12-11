@@ -192,6 +192,7 @@ model StaffMember {
   letterSignatureRequests LetterSignatureRequest[] @relation("LetterSignatureRequester")
   letterSignatureReviews  LetterSignatureRequest[] @relation("LetterSignatureReviewer")
   documentExportJobs      DocumentExportJob[]
+  backupRuns              BackupRun[]
   crmCompanies  CrmCompany[]
 
   @@index([lastName])
@@ -1113,4 +1114,69 @@ model CrmNotification {
   @@index([at])
   @@index([staffId, cabinet, at])
   @@map("crm_notifications")
+}
+
+// ─── Sauvegardes hebdomadaires ───────────────────────────────────────────
+
+enum BackupKind {
+  complete
+  nouveautes
+}
+
+enum BackupStatus {
+  en_cours
+  terminee
+  echec
+}
+
+/// Une sauvegarde téléchargée depuis la page « Sauvegardes » (super admins).
+model BackupRun {
+  id         String       @id @default(cuid())
+  kind       BackupKind
+  status     BackupStatus @default(en_cours)
+  staffId    String
+  fileCount  Int          @default(0)
+  bytes      BigInt       @default(0)
+  missing    Int          @default(0)
+  /// Avancement en direct : nombre et volume attendus, étape et fichier en cours.
+  totalFiles Int          @default(0)
+  totalBytes BigInt       @default(0)
+  step       String?
+  current    String?
+  heartbeatAt DateTime?
+  /// Archive dans l'espace privé « backups » : nombre de morceaux de 45 Mo et taille.
+  parts            Int       @default(0)
+  archiveBytes     BigInt    @default(0)
+  /// Premier téléchargement : les fichiers comptent alors comme sauvegardés.
+  downloadedAt     DateTime?
+  archiveDeletedAt DateTime?
+  error      String?
+  startedAt  DateTime     @default(now())
+  finishedAt DateTime?
+
+  staff StaffMember @relation(fields: [staffId], references: [id], onDelete: Restrict)
+
+  @@index([startedAt])
+  @@index([status])
+  @@map("backup_runs")
+}
+
+/// Fichier déjà inclus dans une sauvegarde terminée (« nouveautés » sans doublons).
+model BackupObject {
+  objectKey String
+  runId     String
+  savedAt   DateTime @default(now())
+
+  @@id([runId, objectKey])
+  @@index([objectKey])
+
+  @@map("backup_objects")
+}
+
+/// Rappel du vendredi déjà envoyé pour une semaine donnée (AAAA-MM-JJ du vendredi).
+model BackupReminder {
+  week   String   @id
+  sentAt DateTime @default(now())
+
+  @@map("backup_reminders")
 }
