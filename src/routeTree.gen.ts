@@ -28,6 +28,7 @@ import { Route as AppDocumentsRouteImport } from './routes/_app.documents'
 import { Route as AppHomeRouteImport } from './routes/_app.home'
 import { Route as AppInvoicesRouteImport } from './routes/_app.invoices'
 import { Route as AppLettreRouteImport } from './routes/_app.lettre'
+import { Route as AppLinkRouteImport } from './routes/_app.link'
 import { Route as AppMailsRouteImport } from './routes/_app.mails'
 import { Route as AppNotificationsRouteImport } from './routes/_app.notifications'
 import { Route as AppPolesRouteImport } from './routes/_app.poles'
@@ -191,6 +192,11 @@ const AppInvoicesRoute = AppInvoicesRouteImport.update({
 const AppLettreRoute = AppLettreRouteImport.update({
   id: '/lettre',
   path: '/lettre',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLinkRoute = AppLinkRouteImport.update({
+  id: '/link',
+  path: '/link',
   getParentRoute: () => AppRoute,
 } as any)
 const AppMailsRoute = AppMailsRouteImport.update({
@@ -567,6 +573,7 @@ export interface FileRoutesByFullPath {
   '/home': typeof AppHomeRoute
   '/invoices': typeof AppInvoicesRouteWithChildren
   '/lettre': typeof AppLettreRouteWithChildren
+  '/link': typeof AppLinkRoute
   '/mails': typeof AppMailsRoute
   '/notifications': typeof AppNotificationsRoute
   '/poles': typeof AppPolesRoute
@@ -654,6 +661,7 @@ export interface FileRoutesByTo {
   '/documentation': typeof AppDocumentationRoute
   '/documents': typeof AppDocumentsRoute
   '/home': typeof AppHomeRoute
+  '/link': typeof AppLinkRoute
   '/mails': typeof AppMailsRoute
   '/notifications': typeof AppNotificationsRoute
   '/poles': typeof AppPolesRoute
@@ -743,6 +751,7 @@ export interface FileRoutesById {
   '/_app/home': typeof AppHomeRoute
   '/_app/invoices': typeof AppInvoicesRouteWithChildren
   '/_app/lettre': typeof AppLettreRouteWithChildren
+  '/_app/link': typeof AppLinkRoute
   '/_app/mails': typeof AppMailsRoute
   '/_app/notifications': typeof AppNotificationsRoute
   '/_app/poles': typeof AppPolesRoute
@@ -835,6 +844,7 @@ export interface FileRouteTypes {
     | '/home'
     | '/invoices'
     | '/lettre'
+    | '/link'
     | '/mails'
     | '/notifications'
     | '/poles'
@@ -922,6 +932,7 @@ export interface FileRouteTypes {
     | '/documentation'
     | '/documents'
     | '/home'
+    | '/link'
     | '/mails'
     | '/notifications'
     | '/poles'
@@ -1010,6 +1021,7 @@ export interface FileRouteTypes {
     | '/_app/home'
     | '/_app/invoices'
     | '/_app/lettre'
+    | '/_app/link'
     | '/_app/mails'
     | '/_app/notifications'
     | '/_app/poles'
@@ -1244,6 +1256,13 @@ declare module '@tanstack/react-router' {
       path: '/lettre'
       fullPath: '/lettre'
       preLoaderRoute: typeof AppLettreRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/link': {
+      id: '/_app/link'
+      path: '/link'
+      fullPath: '/link'
+      preLoaderRoute: typeof AppLinkRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/mails': {
@@ -1822,6 +1841,7 @@ interface AppRouteChildren {
   AppHomeRoute: typeof AppHomeRoute
   AppInvoicesRoute: typeof AppInvoicesRouteWithChildren
   AppLettreRoute: typeof AppLettreRouteWithChildren
+  AppLinkRoute: typeof AppLinkRoute
   AppMailsRoute: typeof AppMailsRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
   AppPolesRoute: typeof AppPolesRoute
@@ -1850,6 +1870,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppHomeRoute: AppHomeRoute,
   AppInvoicesRoute: AppInvoicesRouteWithChildren,
   AppLettreRoute: AppLettreRouteWithChildren,
+  AppLinkRoute: AppLinkRoute,
   AppMailsRoute: AppMailsRoute,
   AppNotificationsRoute: AppNotificationsRoute,
   AppPolesRoute: AppPolesRoute,
