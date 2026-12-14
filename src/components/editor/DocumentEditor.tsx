@@ -670,7 +670,9 @@ export function DocumentEditor({ initial, type }: Props) {
         : 0,
     deposit: commercial ? Math.max(0, Math.round(merged.deposit ?? 0)) : 0,
     discountMode:
-      commercial && merged.discountMode === "amount" ? "amount" : "percent",
+      commercial && merged.discountMode === "amount"
+        ? ("amount" as const)
+        : ("percent" as const),
     discountFixed: commercial
       ? Math.max(0, Math.round(merged.discountFixed ?? 0))
       : 0,
